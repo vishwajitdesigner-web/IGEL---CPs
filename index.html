@@ -2,43 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siddhi | Creative Portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siddhi — Creative Designer</title>
 <style>
+:root{--bg:#f3efe7;--ink:#252620;--red:#ad4935;--line:#d8d1c4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f4f1eb;color:#25251f;font-family:Arial;line-height:1.6}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #d8d3c9}
-.logo{font:26px Georgia}
-nav a{color:inherit;text-decoration:none;font-size:12px;margin-left:12px}
-.hero{padding:100px 7% 70px}
-small{letter-spacing:3px;color:#777}
-h1{font:normal clamp(50px,10vw,100px)/1 Georgia;margin:25px 0}
-em{color:#b84d35}
-p{color:#666}
-section{padding:65px 7%;border-top:1px solid #d8d3c9}
-h2{font:normal 42px Georgia}
-.about{font:25px/1.5 Georgia;max-width:650px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.art{min-height:280px;display:grid;place-content:center;text-align:center;padding:20px;transition:.3s}
-.art:hover{transform:translateY(-5px)}
-.art strong{font:35px Georgia}
-.art span{font-size:11px;letter-spacing:3px;margin-top:12px}
-.coffee{background:#e4d5bb;color:#53382b}
-.travel{background:#263c46;color:#ffb35c}
-.social{background:#b84d35;color:white}
-.skin{background:#d8c9b6;color:#354338}
-.project h3{font:22px Georgia;margin-bottom:0}
-.project p{font-size:13px}
-.video{background:#292a27;color:white;padding:80px 20px;text-align:center}
-.contact{background:#252622;color:#f4f1eb}
-.contact p{color:#ccc}
-footer{background:#252622;color:#aaa;padding:25px 7%;font-size:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{padding:22px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:32px Georgia}
+nav div:last-child{display:flex;gap:18px;font-size:11px}
+.hero{padding:110px 7% 95px}
+.tag{font-size:10px;letter-spacing:4px;color:var(--red)}
+h1{font:normal clamp(54px,9vw,115px)/.95 Georgia;margin:30px 0}
+h1 em,h2 em{color:var(--red)}
+.hero p{font:18px/1.7 Arial;max-width:450px;color:#666}
+.cta{display:inline-block;margin-top:25px;padding:13px 22px;background:var(--ink);color:white;font-size:11px;letter-spacing:2px}
+section{padding:75px 7%;border-top:1px solid var(--line)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:35px}
+h2{font:normal clamp(36px,6vw,65px)/1.1 Georgia;margin:10px 0}
+.note{font-size:12px;color:#777}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.filters button{border:1px solid var(--line);background:none;padding:10px 16px;cursor:pointer;color:var(--ink);font-size:11px}
+.filters button.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 22px}
+.project[hidden]{display:none}
+.art{aspect-ratio:4/4.7;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px;transition:transform .3s}
+.project:hover .art{transform:translateY(-4px)}
+.art small{font-size:9px;letter-spacing:3px}
+.art strong{font:normal clamp(24px,5vw,60px)/1 Georgia}
+.art .sub{position:absolute;bottom:7%;font-size:8px;letter-spacing:3px}
+.project h3{font:normal 22px Georgia;margin:15px 0 5px}
+.project p{font-size:11px;color:#777;margin:0}
+.coffee{background:#e4d3b8;color:#4a2c21}
+.coffee .cup{width:44%;aspect-ratio:1;background:#684334;border:12px solid #f8e8cd;border-radius:50%;box-shadow:8px 15px 0 #b49a7c;margin:20px}
+.fashion{background:#e84c36;color:#f9e8cf}
+.fashion strong{font:900 clamp(28px,6vw,75px)/.85 Arial;letter-spacing:-2px;transform:rotate(-8deg)}
+.fashion .ring{border:2px solid #f9e8cf;border-radius:50%;width:70%;aspect-ratio:1;display:grid;place-items:center;margin:20px}
+.travel{background:#263f49;color:#f5ad65}
+.travel svg{width:100%;margin-top:12px}
+.social{background:#b54d38;color:#fff0dc}
+.social strong{font-style:italic;margin:20px 0}
+.social .frame{border:1px solid #fff0dc;padding:25px 15px;width:85%}
+.skin{background:#d8c9b3;color:#364135}
+.skin .bottle{width:28%;height:38%;background:#b6a07c;border-radius:8px 8px 2px 2px;margin:28px 0;position:relative;display:grid;place-items:center;font:16px Georgia}
+.skin .bottle:before{content:"";position:absolute;width:55%;height:20px;background:#3d4537;top:-20px}
+.logoart{background:#242723;color:#e5d6b8}
+.logoart .mark{font:italic 90px Georgia;border:1px solid #e5d6b8;border-radius:50%;width:140px;height:140px;display:grid;place-items:center;margin:15px}
+.album{background:#171821;color:#e1c9a5}
+.album .sun{width:55%;aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(0deg,#b64c41 0 8px,#e1a16d 9px 13px);margin:20px}
+.album strong{letter-spacing:5px;font-size:25px}
+.motion{background:#bdad95;color:#242723}
+.motion .screen{width:85%;aspect-ratio:9/12;background:linear-gradient(145deg,#293b3d,#ad5c43);display:grid;place-items:center;margin:15px}
+.play{width:55px;height:55px;border:1px solid white;border-radius:50%;display:grid;place-items:center;color:white;font-size:24px}
+.about{font:normal clamp(23px,4vw,40px)/1.5 Georgia;max-width:800px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.service{border-top:1px solid var(--line);padding:20px 0;font:24px Georgia}
+.service small{display:block;font:10px Arial;color:#888;margin-bottom:8px}
+.contact{background:#252620;color:#f3efe7}
+.contact p{color:#bcb7aa;line-height:1.7}
+footer{padding:25px 7%;background:#252620;color:#aaa;font-size:10px;border-top:1px solid #45463e}
 @media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.hero{padding:75px 5%}
-section{padding:50px 5%}
-h2{font-size:34px}
+nav{padding:18px 5%}
+nav div:last-child{gap:10px;font-size:10px}
+.logo{font-size:25px}
+.hero{padding:85px 5% 75px}
+section{padding:55px 5%}
+.grid{gap:25px 12px}
+.project h3{font-size:17px}
+.art small,.art .sub{font-size:6px;letter-spacing:1.5px}
+.services{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -46,84 +80,160 @@ h2{font-size:34px}
 
 <nav>
 <div class="logo">Siddhi.</div>
-<div>
-<a href="#about">ABOUT</a>
-<a href="#work">WORK</a>
-<a href="#contact">CONTACT</a>
-</div>
+<div><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#contact">CONTACT</a></div>
 </nav>
 
 <header class="hero">
-<small>GRAPHIC DESIGNER · CONTENT CREATOR</small>
+<div class="tag">INDEPENDENT CREATIVE DESIGNER</div>
 <h1>Ideas into<br><em>visual stories.</em></h1>
-<p>Hey, I'm Siddhi. I create visual content, explore creative ideas and turn concepts into meaningful designs.</p>
+<p>Hey, I'm Siddhi. I explore ideas, build visual identities and create content with a little personality.</p>
+<a class="cta" href="#work">EXPLORE MY WORK ↓</a>
 </header>
 
-<section id="about">
-<h2>A little about me.</h2>
-<div class="about">I'm an emerging graphic designer and social media content creator. I enjoy experimenting with typography, layouts, colours and visual storytelling.</div>
-</section>
-
 <section id="work">
-<h2>Selected Work.</h2>
+<div class="sectionhead">
+<div><div class="tag">01 / PORTFOLIO</div><h2>Selected <em>work.</em></h2></div>
+<span class="note">2026 — Creative studies</span>
+</div>
+
+<div class="filters">
+<button class="active" data-filter="all">All work</button>
+<button data-filter="graphic">Graphic</button>
+<button data-filter="brand">Branding</button>
+<button data-filter="social">Social</button>
+<button data-filter="video">Video</button>
+</div>
+
 <div class="grid">
 
-<div class="project">
+<article class="project" data-cat="graphic">
 <div class="art coffee">
-<strong>Slow<br>Mornings.</strong>
-<span>COFFEE CONCEPT</span>
+<small>THE GOOD KIND OF SLOW</small>
+<div class="cup"></div>
+<strong>Slow<br><i>Mornings.</i></strong>
+<span class="sub">COFFEE CONCEPT</span>
 </div>
-<h3>Poster Design</h3>
-<p>Graphic Design · Sample Concept</p>
-</div>
+<h3>Slow Mornings</h3><p>01 / Poster Design</p>
+</article>
 
-<div class="project">
+<article class="project" data-cat="social">
+<div class="art fashion">
+<small>STREETWEAR CONCEPT</small>
+<div class="ring"><strong>NOT<br>FOR<br>EVERYONE.</strong></div>
+<span class="sub">WEAR YOUR OWN STORY</span>
+</div>
+<h3>Not For Everyone</h3><p>02 / Fashion Campaign</p>
+</article>
+
+<article class="project" data-cat="graphic">
 <div class="art travel">
-<strong>GO WHERE<br>YOU FEEL ALIVE.</strong>
-<span>TRAVEL CONCEPT</span>
+<small>THE WORLD IS WAITING</small>
+<strong>Beyond the<br><i>Mountains.</i></strong>
+<svg viewBox="0 0 200 110">
+<circle cx="155" cy="30" r="20" fill="#e5a467"/>
+<path d="M0 110 L70 20 L145 110Z" fill="#6e8b88"/>
+<path d="M60 110 L130 40 L200 110Z" fill="#3d6163"/>
+<path d="M0 110 L85 65 L150 110Z" fill="#1e333b"/>
+</svg>
+<span class="sub">TRAVEL THUMBNAIL CONCEPT</span>
 </div>
-<h3>YouTube Thumbnail</h3>
-<p>Digital Design · Sample Concept</p>
-</div>
+<h3>Beyond the Mountains</h3><p>03 / Thumbnail Design</p>
+</article>
 
-<div class="project">
+<article class="project" data-cat="social">
 <div class="art social">
-<strong>Create.<br><i>Don't wait.</i></strong>
-<span>THE CREATIVE CLUB</span>
+<small>THE CREATIVE CLUB</small>
+<div class="frame">
+<strong>Create.<br>Don't wait.</strong>
 </div>
-<h3>Instagram Carousel</h3>
-<p>Social Media · Sample Concept</p>
+<span class="sub">01 / SMALL STEPS, BIG IDEAS</span>
 </div>
+<h3>Create. Don't Wait.</h3><p>04 / Instagram Carousel Concept</p>
+</article>
 
-<div class="project">
+<article class="project" data-cat="brand">
 <div class="art skin">
+<small>LESS, BUT BETTER.</small>
+<div class="bottle">STILL.</div>
 <strong>STILL.</strong>
-<span>LESS, BUT BETTER.</span>
+<span class="sub">DAILY CARE CONCEPT</span>
 </div>
-<h3>Skincare Campaign</h3>
-<p>Creative Direction · Sample Concept</p>
+<h3>STILL.</h3><p>05 / Skincare Branding</p>
+</article>
+
+<article class="project" data-cat="brand">
+<div class="art logoart">
+<small>INDEPENDENT DESIGN STUDIO</small>
+<div class="mark">f.</div>
+<strong>FORM.</strong>
+<span class="sub">IDENTITY CONCEPT</span>
 </div>
+<h3>FORM Studio</h3><p>06 / Logo & Identity</p>
+</article>
+
+<article class="project" data-cat="graphic">
+<div class="art album">
+<small>AN IMAGINARY SOUND</small>
+<div class="sun"></div>
+<strong>AFTER<br>HOURS.</strong>
+<span class="sub">ALBUM COVER CONCEPT</span>
+</div>
+<h3>After Hours</h3><p>07 / Album Cover</p>
+</article>
+
+<article class="project" data-cat="video">
+<div class="art motion">
+<small>MADE TO MOVE</small>
+<div class="screen"><div class="play">▶</div></div>
+<strong>Motion<br>Stories.</strong>
+<span class="sub">VIDEO CONCEPT / NO PLAYBACK</span>
+</div>
+<h3>Motion Stories</h3><p>08 / Video Editing Concept</p>
+</article>
 
 </div>
+<p class="note" style="margin-top:25px">All projects shown are illustrative practice concepts, not commissioned client work.</p>
+</section>
+
+<section id="about">
+<div class="tag">02 / ABOUT</div>
+<h2>A little <em>about me.</em></h2>
+<div class="about">I'm Siddhi, an emerging graphic designer and content creator who enjoys exploring typography, colour, composition and visual storytelling. This space is where my creative ideas come together.</div>
 </section>
 
 <section>
-<h2>Social Media.</h2>
-<div class="about">Creative concepts, engaging carousels and visual stories designed for digital audiences.</div>
-</section>
-
-<section>
-<h2>Video Editing.</h2>
-<div class="video">VIDEO PREVIEW COMING SOON</div>
-<p>Short-form videos, reels and creative edits.</p>
+<div class="tag">03 / SERVICES</div>
+<h2>What I <em>create.</em></h2>
+<div class="services">
+<div class="service"><small>01 / DESIGN</small>Poster Design</div>
+<div class="service"><small>02 / IDENTITY</small>Logo & Branding</div>
+<div class="service"><small>03 / DIGITAL</small>Social Media Creatives</div>
+<div class="service"><small>04 / CONTENT</small>Thumbnails & Video Concepts</div>
+</div>
 </section>
 
 <section class="contact" id="contact">
+<div class="tag">04 / CONTACT</div>
 <h2>Have an idea?<br><em>Let's create.</em></h2>
-<p>Let's connect and make something creative.</p>
-<p>Email coming soon.</p>
+<p>Thanks for visiting my creative space.<br>Contact details will be added soon.</p>
 </section>
 
-<footer>© 2026 Siddhi. All rights reserved.</footer>
+<footer>© 2026 Siddhi. Designed with curiosity.</footer>
+
+<script>
+const buttons=document.querySelectorAll('.filters button');
+const projects=document.querySelectorAll('.project');
+buttons.forEach(btn=>{
+btn.addEventListener('click',()=>{
+buttons.forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const f=btn.dataset.filter;
+projects.forEach(p=>{
+p.hidden=f!=='all'&&p.dataset.cat!==f;
+});
+});
+});
+</script>
+
 </body>
 </html>
